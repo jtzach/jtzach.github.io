@@ -10,7 +10,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="wrap bar">
 <a class="identity" href="#main" aria-label="Ioannis Tzachristas, introduction"><span class="monogram">IT</span><span>Ioannis Tzachristas</span></a>
-<nav aria-label="Main"><a href="#talk">Talk</a><a href="#demos">Demos</a><a href="#role">Role fit</a><a href="#events">Events</a><a href="#research">Research</a></nav>
+<nav aria-label="Main"><a href="#talk">Talk</a><a href="#demos">Demos</a><a href="#role">Role fit</a><a href="#events">Activities</a><a href="#research">Research</a></nav>
 <a class="pdf-link" href="downloads/TITAN-Interview.pdf">View slides <span>PDF</span></a>
 </div></header>
 <main id="main">
@@ -25,11 +25,11 @@
  <figure class="hero-figure"><a href="assets/hero.jpg" target="_blank" rel="noopener" aria-label="View the full Huawei photograph"><img src="assets/hero.jpg" width="800" height="600" alt="Ioannis points to a geometry construction while colleagues follow his talk in Munich" fetchpriority="high"></a><figcaption>Presenting geometric reasoning research at Huawei, Munich</figcaption></figure>
 </div></section>
 <section id="talk" aria-labelledby="talk-title" class="talk section"><div class="wrap">
- <div class="section-top"><div><p class="eyebrow">Slide index</p><h2 id="talk-title">The 15-minute talk</h2></div></div>
+ <div class="section-top"><div><p class="eyebrow">Slide index</p><h2 id="talk-title">The 15-minute talk</h2></div><a class="btn quiet activity-jump" href="#events">Browse activities &amp; LinkedIn posts</a></div>
  <nav id="chapter-nav" class="chapter-index" aria-label="Jump to a chapter"></nav>
  <div class="story-controls"><div class="story-jump"><a href="#talk">Index</a><button type="button" id="prev" aria-label="Previous chapter">‹</button><button type="button" id="next" aria-label="Next chapter">›</button></div><div class="timer" aria-label="Rehearsal timer"><span id="clock" aria-label="elapsed minutes and seconds">00:00</span><button id="pace" type="button">Start timer</button><button id="reset" type="button">Reset</button></div></div>
  <div id="chapter" class="story-body"></div>
- <p class="story-end"><a href="#talk">Back to slide index</a> &nbsp;·&nbsp; <a href="downloads/TITAN-Interview.pdf">Open the slides</a></p>
+ <p class="story-end"><a href="#talk">Back to slide index</a> &nbsp;·&nbsp; <a href="#events">Explore the activity archive</a> &nbsp;·&nbsp; <a href="downloads/TITAN-Interview.pdf">Open the slides</a></p>
 </div></section>
 <section id="demos" aria-labelledby="demos-title" class="section demos"><div class="wrap">
  <p class="eyebrow">Project demonstrations</p><h2 id="demos-title">Try the research</h2>
@@ -42,14 +42,21 @@
  <div id="requirements"></div></details>
 </div></section>
 <section id="events" aria-labelledby="events-title" class="section"><div class="wrap">
- <p class="eyebrow">International work</p><h2 id="events-title">Where I learned and taught</h2>
- <p class="introline">I work in Greek and English and speak German at B1 level.</p>
- <div class="field-photos"><figure><img src="assets/sopot-panel.jpg" width="800" height="360" loading="lazy" alt="Panel discussion at the Huawei European Contest Talent Summit"><figcaption>Co-hosting the European Contest Talent Summit in Sopot, Poland</figcaption></figure><figure><img src="assets/shenzhen.jpg" width="800" height="360" loading="lazy" alt="An air mobility prototype in Shenzhen"><figcaption>Exploring a mobility prototype during my research visit to Shenzhen</figcaption></figure><figure><img src="assets/atrium.jpg" width="800" height="360" loading="lazy" alt="Ioannis presenting his VirtueMap research in Athens"><figcaption>Presenting VirtueMap during the ATRIUM research visit in Athens</figcaption></figure></div>
- <details class="archive-fold" id="events-fold"><summary>Explore travel, events and LinkedIn posts</summary><div id="travel-list" class="travel-list"></div>
- <div class="section-top subtop"><h3>Events and LinkedIn posts</h3><a class="textlink" href="https://jtzach.github.io/archive/" target="_blank" rel="noopener">Full public archive</a></div>
- <p id="event-count" class="count" role="status"></p>
- <label class="sr" for="event-search">Search events by place, year or topic</label><input class="searchwide" type="search" id="event-search" placeholder="Find an event by place, year or topic">
- <div id="event-list" class="records"></div><button id="event-more" class="btn quiet more" type="button">Show more events</button></details>
+ <p class="eyebrow">Activity archive</p><h2 id="events-title">Activities &amp; LinkedIn posts</h2>
+ <p class="introline">Talks, competitions and collaborations from my first Olympiads in Greece to projects with Huawei, BMW and SIXT.</p>
+ <div class="archive-links"><a class="textlink" href="https://www.linkedin.com/in/ioannis-tzachristas-83a00522a/recent-activity/all/" target="_blank" rel="noopener">My activity on LinkedIn</a><a class="textlink" href="#travel-fold">Explore international visits</a><a class="textlink" href="https://jtzach.github.io/archive/" target="_blank" rel="noopener">My public archive</a></div>
+ <div id="events-fold" class="activity-archive">
+   <div class="activity-controls">
+     <label for="event-search">Search activities<input type="search" id="event-search" placeholder="Place, year or topic" aria-controls="event-list"></label>
+     <label for="event-filter">Source<select id="event-filter" aria-controls="event-list"><option value="">All sources</option><option value="linkedin">LinkedIn posts</option></select></label>
+     <p id="event-count" class="count" role="status" aria-atomic="true"></p>
+   </div>
+   <div id="event-list" class="records"></div>
+ </div>
+ <details class="archive-fold" id="travel-fold"><summary>International visits and fieldwork</summary>
+   <p class="introline">I work in Greek and English and speak German at B1 level.</p>
+   <div class="field-photos"><figure><img src="assets/sopot-panel.jpg" width="800" height="360" loading="lazy" alt="Panel discussion at the Huawei European Contest Talent Summit"><figcaption>Co-hosting the European Contest Talent Summit in Sopot, Poland</figcaption></figure><figure><img src="assets/shenzhen.jpg" width="800" height="360" loading="lazy" alt="An air mobility prototype in Shenzhen"><figcaption>Exploring a mobility prototype during my research visit to Shenzhen</figcaption></figure><figure><img src="assets/atrium.jpg" width="800" height="360" loading="lazy" alt="Ioannis presenting his VirtueMap research in Athens"><figcaption>Presenting VirtueMap during the ATRIUM research visit in Athens</figcaption></figure></div>
+   <div id="travel-list" class="travel-list"></div></details>
 </div></section>
 <section id="research" aria-labelledby="research-title" class="section research"><div class="wrap">
  <p class="eyebrow">Public record</p><h2 id="research-title">Papers and projects</h2>

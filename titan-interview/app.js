@@ -137,7 +137,8 @@
   mark(0);
   function openDestination(){
     const id=location.hash.slice(1);
-    const fold=["events","research","role"].includes(id)?document.getElementById(id+"-fold"):null;
+    const target=document.getElementById(id);
+    const fold=["research","role"].includes(id)?document.getElementById(id+"-fold"):target?.closest("details");
     if(fold)fold.open=true;
     const index=entries.findIndex(a=>a.id===id);if(index>=0){select(index,true);return;}
   }
@@ -168,35 +169,101 @@
   const travel=q("#travel-list");archive.travel.forEach(r=>{
     const el=node("div","travel-item");el.append(node("h3","",r.place),node("p","",r.detail),anchor("Record",r.url,"textlink"));travel.append(el);
   });
+
+  function activityLink(value, sourceLabel) {
+    const url=typeof value==="string"?value:value?.url;
+    if(!url)return null;
+    let remote;
+    try {remote=new URL(url);} catch {return null;}
+    if(!["https:","http:"].includes(remote.protocol))return null;
+    const host=remote.hostname.toLowerCase();
+    const linkedin=host==="linkedin.com"||host.endsWith(".linkedin.com");
+    const path=remote.pathname.toLowerCase();
+    const isPost=linkedin&&/^\/(?:posts|feed\/update)\/[^/]+/.test(path);
+    let label=(typeof value==="object"&&value.title)||sourceLabel;
+    if(!label){
+      if(isPost)label="LinkedIn post";
+      else if(linkedin&&path.startsWith("/pulse/"))label="LinkedIn article";
+      else if(linkedin&&/^\/in\/[^/]+\/recent-activity(?:\/|$)/.test(path))label="LinkedIn activity";
+      else if(linkedin&&path.startsWith("/in/"))label="LinkedIn profile";
+      else if(linkedin)label="LinkedIn page";
+      else if(host==="lnkd.in")label="Shortened link";
+      else if(host==="github.com")label="GitHub project";
+      else if(host==="arxiv.org"||host==="doi.org")label="Research paper";
+      else if(host==="jtzach.github.io")label="Project record";
+      else label="Event source";
+    }
+    return {url:remote.href,isPost,label};
+  }
+  const activities=archive.events.map(record=>{
+    const primary=activityLink(record.url,record.sourceLabel),post=activityLink(record.post);
+    const links=[post,primary].filter((link,i,all)=>link&&all.findIndex(other=>other?.url===link.url)===i);
+    return {record,links,hasPost:links.some(link=>link.isPost)};
+  });
+  const searchActivities=q("#event-search"), sourceFilter=q("#event-filter"),
+    activityList=q("#event-list"), activityCount=q("#event-count");
+  function renderActivities(){
+    const words=searchActivities.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const linked=sourceFilter.value==="linkedin";
+    const selected=activities.filter(({record,hasPost})=>(!linked||hasPost)&&words.every(word=>corpus(record).includes(word)));
+    const allCount=activities.length,linkedCount=activities.filter(a=>a.hasPost).length;
+    activityCount.textContent=words.length||linked
+      ? selected.length+" of "+allCount+" activities"
+      : allCount+" activities · "+linkedCount+" with a LinkedIn post";
+    const fragment=document.createDocumentFragment();
+    selected.forEach(({record,links})=>{
+      const row=node("article","record activity-record"),body=node("div","activity-body");
+      const when=node("div","activity-when");
+      when.append(node("span","k",record.date));
+      if(record.photo){
+        const view=node("a","activity-photo");view.href="assets/"+record.photo;
+        view.target="_blank";view.rel="noopener";view.setAttribute("aria-label","Open full photo — "+record.title);
+        const picture=node("img");picture.src="assets/thumbs/"+record.photo;
+        picture.alt=record.photoAlt||record.title;picture.loading="lazy";
+        view.append(picture);when.append(view);row.classList.add("illustrated");
+      }
+      row.append(when);
+      const heading=node("h3","",record.title);
+      body.append(heading,node("p","activity-place",record.place),node("p","activity-detail",record.detail));
+      const refs=node("div","itemlinks");
+      links.forEach(({label,url})=>{
+        const link=anchor(label,url);link.setAttribute("aria-label",label+" — "+record.title);refs.append(link);
+      });
+      row.append(body,refs);fragment.append(row);
+    });
+    if(!selected.length)fragment.append(node("p","empty","No matching activities. Try a different keyword or source."));
+    activityList.replaceChildren(fragment);
+  }
+  searchActivities.addEventListener("input",renderActivities);sourceFilter.addEventListener("change",renderActivities);
+  renderActivities();
+
   const labels=[[/NOEM/i,"noem"],[/Securing the Control/i,"arcadi"],[/Aristotelian/,"virtue"],[/Erdős Problem|Certified Geometry|Open Problems Solved/,"math"],[/Greek Rhyme/,"rhyme"],[/Retrofit Prediction/,"retrofit"],[/SIXT/,"sixt"],[/MATSim/,"matsim"],[/Air Passengers/,"air"],[/GBFSBench/,"bikeshare"],[/Multi-Agent Path/,"mapf"],[/LLM-PDM|Guided Persona/,"mobility"],[/CondRoute/,"condroute"],[/Management Analysis/,"management"]];
   const category=q("#work-filter");
   [...new Set(archive.works.map(r=>r.category))].forEach(s=>{const o=node("option","",s);o.value=s;category.append(o)});
-  function listing(type){
-    const isWork=type==="work", rows=isWork?archive.works:archive.events, filter=q("#"+type+"-search"), list=q(isWork?"#works-list":"#event-list");
-    const more=q("#"+type+"-more"), count=q("#"+type+"-count");
+  function listWorks(){
+    const filter=q("#work-search"), list=q("#works-list"), more=q("#work-more"), count=q("#work-count");
     let limit=5;
     function render(){
-      const term=filter.value.toLocaleLowerCase().trim(), area=isWork?category.value:"";
-      const matches=rows.filter(r=>(!area||r.category===area)&&term.split(/\s+/).every(t=>corpus(r).includes(t)));
-      count.textContent=matches.length+(isWork?" works and projects":" events and posts");
+      const term=filter.value.toLocaleLowerCase().trim(), area=category.value;
+      const matches=archive.works.filter(r=>(!area||r.category===area)&&term.split(/\s+/).every(t=>corpus(r).includes(t)));
+      count.textContent=matches.length+" works and projects";
       list.replaceChildren();if(!matches.length)list.append(node("p","empty","No matches. Try another keyword."));
       matches.slice(0,limit).forEach(r=>{
         const row=node("article","record"), detail=node("div");
-        row.append(node("span","k",isWork?r.meta:r.date));
-        detail.append(node("h4","",r.title),node("p","",(isWork?"":r.place+" · ")+r.detail));row.append(detail);
+        row.append(node("span","k",r.meta));
+        detail.append(node("h4","",r.title),node("p","",r.detail));row.append(detail);
         const links=node("div","itemlinks");
         links.append(anchor(/linkedin\.com/i.test(r.url)?"LinkedIn post":"Source",r.url));
-        if(isWork){
-          const id=labels.find(([pattern])=>pattern.test(r.title))?.[1];
-          if(id && (window.INTERVIEW_LAB_IDS||[]).includes(id))links.append(labButton(id,"Try demo"));
-          if(r.demo)links.append(anchor("Project demo",r.demo));
-          for(const extra of (r.links||[]))if(extra.url!==r.demo&&extra.url!==r.url)links.append(anchor(extra.title,extra.url));
-        }row.append(links);list.append(row);
+        const id=labels.find(([pattern])=>pattern.test(r.title))?.[1];
+        if(id && (window.INTERVIEW_LAB_IDS||[]).includes(id))links.append(labButton(id,"Try demo"));
+        if(r.demo)links.append(anchor("Project demo",r.demo));
+        for(const extra of (r.links||[]))if(extra.url!==r.demo&&extra.url!==r.url)links.append(anchor(extra.title,extra.url));
+        row.append(links);list.append(row);
       });
       more.hidden=limit>=matches.length;
     }
     more.addEventListener("click",()=>{limit+=8;render()});
     filter.addEventListener("input",()=>{limit=5;render()});
-    if(isWork)category.addEventListener("change",()=>{limit=5;render()});render();
-  }listing("work");listing("event");
+    category.addEventListener("change",()=>{limit=5;render()});render();
+  }listWorks();
 })();
