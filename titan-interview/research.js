@@ -16,7 +16,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "TUM and BMW Group",
       "detail": "I supervised Siyuan Xiao’s study of how warehouse robots can share a route. Our November project site shows how a proposed planning order, a classical planner and a collision check work together.",
       "url": "https://jtzach.github.io/LLMs4MAPF/",
-      "sourceLabel": "Our research and simulation"
+      "sourceLabel": "Our research and simulation",
+      "role": "r08"
     },
     {
       "title": "Checking a bike-share benchmark",
@@ -24,7 +25,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Munich bike-share data",
       "detail": "For GBFSBench, I traced questions back to a frozen bike-share dataset. I corrected ambiguous questions and removed chart tasks whose scoring rule only checked whether a file existed.",
       "url": "https://github.com/jtzach/BikeshareGPT",
-      "sourceLabel": "Benchmark and release notes"
+      "sourceLabel": "Benchmark and release notes",
+      "role": "r04"
     },
     {
       "title": "Co-organizing the SIXT Hackathon",
@@ -38,7 +40,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "Prerana Naik’s account on LinkedIn"
       },
       "photo": "sixt-team.jpg",
-      "photoAlt": "Hackathon participants at SIXT Academy in Pullach"
+      "photoAlt": "Hackathon participants at SIXT Academy in Pullach",
+      "role": "r03"
     },
     {
       "title": "Sensor fusion for transport modes",
@@ -46,7 +49,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "HASCA / SHL workshop",
       "detail": "I co-authored a study that combines frozen foundation models to identify how people travel from sensor signals. The workshop program lists the work among the 2026 SHL Challenge contributions.",
       "url": "https://hasca2026.hasc.jp/",
-      "sourceLabel": "HASCA workshop program"
+      "sourceLabel": "HASCA workshop program",
+      "role": "r20"
     },
     {
       "title": "Evaluating Greek rhyme with language models",
@@ -54,7 +58,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Greek language and AI",
       "detail": "I compared how examples, revision and phonological feedback changed model judgments on 300 pairs of Greek verses. The scores measure agreement with automatic labels.",
       "url": "https://github.com/jtzach/greek-rhyme-eval",
-      "sourceLabel": "Code, methods and results"
+      "sourceLabel": "Code, methods and results",
+      "role": "r06"
     },
     {
       "title": "AI for digital humanities at CLARIN:EL",
@@ -66,7 +71,8 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://www.linkedin.com/posts/activity-7469681521319243778-HnCw",
         "title": "Organizer’s LinkedIn post"
-      }
+      },
+      "role": "r20"
     },
     {
       "title": "An AI-assisted proof proposal for Erdős #1040",
@@ -74,7 +80,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "arXiv",
       "detail": "I used AI assistance to develop a proposed proof for the capacity-one case of Erdős Problem #1040. The September preprint sets out the mathematical argument for independent review.",
       "url": "https://arxiv.org/abs/2609.06050",
-      "sourceLabel": "My arXiv preprint"
+      "sourceLabel": "My arXiv preprint",
+      "role": "r20"
     },
     {
       "title": "Teaching and research at TUM",
@@ -82,7 +89,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Munich, Germany",
       "detail": "After my fixed-term Huawei doctoral research contract, I became a lecturer and researcher in transportation systems engineering while continuing my PhD.",
       "url": "https://jtzach.github.io/#experience",
-      "sourceLabel": "My career record"
+      "sourceLabel": "My career record",
+      "role": "r19"
     },
     {
       "title": "An internal research talk at Huawei Chaspark",
@@ -90,7 +98,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Huawei Munich Research Center",
       "detail": "At an internal Huawei workshop, I shared research on language-model security and intent recognition with colleagues.",
       "url": "https://www.mos.ed.tum.de/en/vvs/mitarbeiterinnen/ioannis-tzachristas/",
-      "sourceLabel": "TUM profile of my Huawei appointment"
+      "sourceLabel": "TUM profile of my Huawei appointment",
+      "role": "r19"
     },
     {
       "title": "Team leadership at IMC",
@@ -102,7 +111,8 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://gr.linkedin.com/in/georgios-tzachristas-0a402b28b",
         "title": "My IMC account in LinkedIn activity"
-      }
+      },
+      "role": "q06"
     },
     {
       "title": "Huawei European Contest Talent Summit",
@@ -116,7 +126,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "Huawei Sweden’s post"
       },
       "photo": "sopot-panel.jpg",
-      "photoAlt": "The panel at Huawei’s European Contest Talent Summit in Sopot"
+      "photoAlt": "The panel at Huawei’s European Contest Talent Summit in Sopot",
+      "role": "r17"
     },
     {
       "title": "Three workshop papers at ACL",
@@ -130,7 +141,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "My LinkedIn post"
       },
       "photo": "acl-san-diego.jpg",
-      "photoAlt": "Participants in a poster discussion at ACL in San Diego"
+      "photoAlt": "Participants in a poster discussion at ACL in San Diego",
+      "role": "q05"
     },
     {
       "title": "Peer review for the SELVA workshop",
@@ -138,13 +150,14 @@ window.INTERVIEW_RESEARCH = {
       "place": "ACL 2026 workshop",
       "detail": "I served on the workshop program committee for sustainable and efficient language, vision and action models. The organizers list me among the reviewers.",
       "url": "https://selva-workshop.github.io/",
-      "sourceLabel": "Workshop reviewer list"
+      "sourceLabel": "Workshop reviewer list",
+      "role": "r20"
     },
     {
       "title": "ARCADI at DIMVA",
       "date": "1–3 Jul 2026",
       "place": "Chania, Greece",
-      "detail": "I presented our research on access control for AI agents. The evaluation counts failures when a safeguard blocks useful work as well as when an agent breaks policy.",
+      "detail": "I presented ARCADI, which tests whether an AI agent respects access rules and still completes authorized work. This research led to guardrails embedded in Huawei’s ecosystem.",
       "url": "https://www.dimva.org/dimva2026/",
       "sourceLabel": "DIMVA poster program",
       "post": {
@@ -152,7 +165,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "My LinkedIn post"
       },
       "photo": "dimva.jpg",
-      "photoAlt": "Ioannis presenting the ARCADI poster at DIMVA in Chania"
+      "photoAlt": "Ioannis presenting the ARCADI poster at DIMVA in Chania",
+      "role": "r13"
     },
     {
       "title": "Two invited Huawei research talks",
@@ -162,7 +176,8 @@ window.INTERVIEW_RESEARCH = {
       "url": "https://www.linkedin.com/posts/ioannis-tzachristas-83a00522a_happy-to-have-been-invited-to-provide-talks-activity-7476331107899117568-hiEF",
       "sourceLabel": "My LinkedIn post",
       "photo": "huawei-seminar.jpg",
-      "photoAlt": "Ioannis presenting his research to colleagues at Huawei in Munich"
+      "photoAlt": "Ioannis presenting his research to colleagues at Huawei in Munich",
+      "role": "r19"
     },
     {
       "title": "Designing a mathematics practice tool",
@@ -176,7 +191,7 @@ window.INTERVIEW_RESEARCH = {
       "title": "VirtueMap research visit",
       "date": "28 May–5 Jun 2026",
       "place": "Athens, Greece",
-      "detail": "At Athens University of Economics and Business, I developed VirtueMap with John Pavlopoulos. We compared decisions across ethical dilemmas using five Aristotelian virtues.",
+      "detail": "At Athens University of Economics and Business, I developed VirtueMap with John Pavlopoulos. Our live questionnaire scores responses across five Aristotelian virtues and lets participants share their answers for research.",
       "url": "https://www.atrium-research.eu/blog/mapping-the-moral-behavior-of-ai-systems-an-ethical-dilemma-based-study-of-large-language-models/",
       "sourceLabel": "My ATRIUM visit report",
       "post": {
@@ -184,7 +199,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "My LinkedIn post"
       },
       "photo": "atrium.jpg",
-      "photoAlt": "Ioannis presenting his VirtueMap research in Athens"
+      "photoAlt": "Ioannis presenting his VirtueMap research in Athens",
+      "role": "r16"
     },
     {
       "title": "Supervising prototype retrofit prediction",
@@ -198,7 +214,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "My LinkedIn post"
       },
       "photo": "bmw-supervision.jpg",
-      "photoAlt": "Aina Vila Pons’s TUM master’s thesis defense on BMW prototype retrofits"
+      "photoAlt": "Aina Vila Pons’s TUM master’s thesis defense on BMW prototype retrofits",
+      "role": "r05"
     },
     {
       "title": "Chairing a mathematics session at MICOM",
@@ -218,7 +235,8 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://www.linkedin.com/posts/ioannis-tzachristas-83a00522a_happy-to-have-presented-our-work-proofing-activity-7456661139595157504-xfjR",
         "title": "My LinkedIn post"
-      }
+      },
+      "role": "r20"
     },
     {
       "title": "Piano at Huawei’s annual ceremony",
@@ -238,7 +256,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Munich transport model",
       "detail": "I compared language-model predictions with aggregate outputs from a Munich MATSim scenario. A baseline that simply repeated the last observation gave me a practical test of whether forecasting added value.",
       "url": "https://github.com/jtzach/MATSim-vs-GPT-Pro",
-      "sourceLabel": "Project data and evaluation"
+      "sourceLabel": "Project data and evaluation",
+      "role": "t01"
     },
     {
       "title": "Sparse attention accepted at IEEE ISIT",
@@ -250,7 +269,8 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://www.linkedin.com/posts/lei-deng-0537564b_isit2026-sparseattention-informationtheory-activity-7443522756916277248-tFqU",
         "title": "Lei Deng’s acceptance announcement"
-      }
+      },
+      "role": "q05"
     },
     {
       "title": "Publishing the LLM-PDM mobility study",
@@ -262,7 +282,8 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://www.linkedin.com/posts/constantinosantoniou_another-great-research-work-from-tum-chair-activity-7432409324875960321-U6Dd",
         "title": "Constantinos Antoniou’s post"
-      }
+      },
+      "role": "t05"
     },
     {
       "title": "Mathematical education conference",
@@ -270,7 +291,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Ioannina, Greece",
       "detail": "I served on the local organizing committee in my hometown. The meeting connected mathematics to other sciences and honored my first mathematics mentor, Theodore Bolis.",
       "url": "https://www.linkedin.com/posts/ioannis-tzachristas-83a00522a_hellenicmathematicalsociety-mathematics-activity-7400646921482121216-5Atu",
-      "sourceLabel": "My LinkedIn post"
+      "sourceLabel": "My LinkedIn post",
+      "role": "r19"
     },
     {
       "title": "Munich Marathon with Huawei colleagues",
@@ -312,7 +334,8 @@ window.INTERVIEW_RESEARCH = {
         "title": "My LinkedIn post"
       },
       "photo": "shenzhen.jpg",
-      "photoAlt": "Ioannis beside an air-mobility prototype during his Shenzhen research visit"
+      "photoAlt": "Ioannis beside an air-mobility prototype during his Shenzhen research visit",
+      "role": "q08"
     },
     {
       "title": "Huawei security supervision and AsiaCCS",
@@ -320,7 +343,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "ACM AsiaCCS",
       "detail": "I supervised the Huawei student project on LLM-driven vulnerability detection and co-authored Perses with Dominik M. Weber and Aifen Sui. The published paper examines threats to system privileges.",
       "url": "https://doi.org/10.1145/3708821.3736189",
-      "sourceLabel": "ACM proceedings"
+      "sourceLabel": "ACM proceedings",
+      "role": "r18"
     },
     {
       "title": "Returning to IMC with Huawei",
@@ -352,7 +376,8 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://nl.linkedin.com/in/konstantinos-prattis-b77829250",
         "title": "My graduation post in LinkedIn activity"
-      }
+      },
+      "role": "q01"
     },
     {
       "title": "Persona-based travel surveys at hEART",
@@ -360,7 +385,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Munich, Germany",
       "detail": "I presented our initial work on generating and testing synthetic answers to travel surveys at the European transport research symposium.",
       "url": "https://transp-or.epfl.ch/heart/2025/abstracts/hEART_2025_shortpaper_327.pdf",
-      "sourceLabel": "Our conference paper"
+      "sourceLabel": "Our conference paper",
+      "role": "q05"
     },
     {
       "title": "Piano at Huawei’s 2025 award ceremony",
@@ -380,15 +406,17 @@ window.INTERVIEW_RESEARCH = {
       "post": {
         "url": "https://www.linkedin.com/posts/ioannis-tzachristas-83a00522a_creating-an-llm-based-ai-agent-a-high-level-activity-7277274819325235200-PSVQ",
         "title": "My LinkedIn post"
-      }
+      },
+      "role": "t05"
     },
     {
       "title": "Doctoral work in trustworthy AI",
       "date": "Sep 2024–Aug 2026",
       "place": "Munich, Germany",
-      "detail": "I worked in Huawei’s Identity and Access Management group while pursuing my TUM doctorate on agent privileges and transportation applications.",
-      "url": "https://jtzach.github.io/#experience",
-      "sourceLabel": "My career record"
+      "detail": "From 1 September 2024 through 31 August 2026, my doctoral work at Huawei covered AI-agent security, privilege management and formal verification.",
+      "url": "#huawei-reference",
+      "sourceLabel": "Huawei employment reference",
+      "role": "r14"
     },
     {
       "title": "Athina stipend",
@@ -404,7 +432,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Athens, Greece",
       "detail": "At NTUA I served as a teaching assistant in CoReLab, the Computation and Reasoning Laboratory, and CSLab, the Computing Systems Laboratory.",
       "url": "https://corelab.ece.ntua.gr/",
-      "sourceLabel": "NTUA laboratory overview"
+      "sourceLabel": "NTUA laboratory overview",
+      "role": "q06"
     },
     {
       "title": "Master’s research at Huawei",
@@ -412,7 +441,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Munich, Germany",
       "detail": "I moved from an internship to master’s research in Huawei’s Trustworthy Technology and Engineering Laboratory, linking language models to APIs.",
       "url": "https://www.mos.ed.tum.de/en/vvs/mitarbeiterinnen/ioannis-tzachristas/",
-      "sourceLabel": "TUM staff profile"
+      "sourceLabel": "TUM staff profile",
+      "role": "t05"
     },
     {
       "title": "Piano at Huawei’s 2024 award ceremony",
@@ -428,7 +458,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Munich, Germany",
       "detail": "I began as an intern in the identity and access management group and worked on formal methods for security.",
       "url": "https://jtzach.github.io/#experience",
-      "sourceLabel": "My career record"
+      "sourceLabel": "My career record",
+      "role": "r14"
     },
     {
       "title": "My first self-presentation for Huawei",
@@ -448,7 +479,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "European collaboration",
       "detail": "The Thales Foundation named me manager of its student network linking science, technology, engineering, arts, mathematics and entrepreneurship.",
       "url": "https://thalescyprus.com/steame-students-project/",
-      "sourceLabel": "Thales Foundation project"
+      "sourceLabel": "Thales Foundation project",
+      "role": "r19"
     },
     {
       "title": "IMC first prize",
@@ -490,7 +522,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Athens, Greece",
       "detail": "I was selected to represent students during the external evaluation of NTUA’s electrical and computer engineering degree. The university records the program’s subsequent accreditation.",
       "url": "https://modip.ntua.gr/en/accreditation/accreditations-of-undergraduate-programmes-of-studies",
-      "sourceLabel": "NTUA’s accreditation record"
+      "sourceLabel": "NTUA’s accreditation record",
+      "role": "q07"
     },
     {
       "title": "IMC honourable mention",
@@ -530,7 +563,8 @@ window.INTERVIEW_RESEARCH = {
       "place": "Leptokarya, Greece",
       "detail": "After attending earlier editions as a student, I served on the organizing committee of the 13th Hellenic Mathematical Society summer school.",
       "url": "https://hms.gr/hms-camps/",
-      "sourceLabel": "Society’s school calendar"
+      "sourceLabel": "Society’s school calendar",
+      "role": "q06"
     },
     {
       "title": "Archimedes and the Mediterranean competition",
@@ -915,7 +949,7 @@ window.INTERVIEW_RESEARCH = {
     {
       "title": "VirtueMap",
       "url": "https://jtzach.github.io/Aristotle-Virtue-Map/",
-      "detail": "Answer seven ethical dilemmas and compare your five-virtue profile with the evaluated models."
+      "detail": "Answer seven ethical dilemmas, see your profile in the browser and compare it with nine models. Sharing responses for research is optional."
     },
     {
       "title": "IMC Puzzle Arena",

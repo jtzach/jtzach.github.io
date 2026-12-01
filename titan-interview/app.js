@@ -15,11 +15,15 @@
   const stamp = sec => String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
   const chapters = window.INTERVIEW_CHAPTERS;
   const archive = window.INTERVIEW_RESEARCH;
+  const roles = window.INTERVIEW_ROLE.map((row,i)=>({...row,id:row.id||"r"+String(i+1).padStart(2,"0")}));
+  const byRole = new Map(roles.map(row=>[row.id,row]));
+  const roleHash = id => "#role-"+id;
+  const chapterFor = role => chapters.find(c=>c.id===role.chapter);
   const labButton = (id, label) => {
     const a=anchor(label,"?demo="+id+"#demos","demo-link");
     a.addEventListener("click", e => {
       if (typeof window.openInterviewLab !== "function" || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); history.replaceState(null,"",a.href); window.openInterviewLab(id);
+      e.preventDefault(); if(location.href!==a.href)history.pushState(null,"",a.href); window.openInterviewLab(id);
       q("#demos").scrollIntoView(); q("#demos-title").setAttribute("tabindex","-1"); q("#demos-title").focus({preventScroll:true});
     });
     return a;
@@ -61,6 +65,17 @@
     }
     display(0);return figure;
   }
+  function employmentReference(ref){
+    const figure=node("figure","employment-reference"), heading=node("h4","","Employment reference");
+    figure.id="huawei-reference";heading.id=figure.id+"-title";figure.tabIndex=-1;
+    figure.setAttribute("aria-labelledby",heading.id);
+    const quote=node("blockquote");quote.append(node("p","",ref.quote));
+    const caption=node("figcaption");
+    caption.append(node("cite","",[ref.issuer,ref.date].filter(Boolean).join(" · ")));
+    if(ref.detail)caption.append(node("p","",ref.detail));
+    if(ref.signers)caption.append(node("p","",Array.isArray(ref.signers)?ref.signers.join(" · "):ref.signers));
+    figure.append(heading,quote,caption);return figure;
+  }
   chapters.forEach((c,i)=>{
     const target="c-"+c.id, tile=anchor("","#"+target,"chapter-tile");tile.dataset.index=i;
     const thumb=node("img","slide-thumb");thumb.src="assets/slides/"+String(i+1).padStart(2,"0")+".jpg";thumb.alt="";thumb.width=520;thumb.height=293;
@@ -70,6 +85,11 @@
     article.id=target;article.setAttribute("aria-labelledby",target+"-title");entries.push(article);
     const head=node("header","story-heading"),title=node("h3","",c.title);title.id=target+"-title";
     head.append(node("span","chapter-time",stamp(c.start)+" – "+stamp(c.end)),title);
+    if(c.requirement){
+      const ask=node("p","story-ask");
+      ask.append(node("span","ask-label","TITAN asks"),node("span","",c.requirement));
+      head.append(ask);
+    }
     article.append(head,node("p","story-lead",c.lead));
     if(c.photos)article.append(figureFor(c.photos));
     else{
@@ -80,9 +100,16 @@
       });article.append(flow);
     }
     article.append(node("p","story-result",c.result));
+    if(c.id==="huawei"&&c.reference?.quote)article.append(employmentReference(c.reference));
     const actions=node("div","story-actions");
     if(c.lab){const demo=labButton(c.lab,"Try the demo");actions.append(demo);}
-    if(!c.lab&&c.links.length)actions.append(anchor(c.links[0][0],c.links[0][1],"textlink"));article.append(actions);
+    if(!c.lab&&c.links.length&&c.links[0][1]!=="#role")actions.append(anchor(c.links[0][0],c.links[0][1],"textlink"));
+    const mapped=byRole.get(c.role)||roles.find(row=>row.chapter===c.id);
+    if(mapped){
+      const proof=anchor("View the role requirement",roleHash(mapped.id),"textlink role-return");
+      proof.setAttribute("aria-label","View the TITAN requirement — "+mapped.title);actions.append(proof);
+    }
+    article.append(actions);
     const notes=node("details","notes");notes.append(node("summary","","Speaker notes and sources"));
     for(const line of window.INTERVIEW_NOTES?.[i]||[])notes.append(node("p","",line));
     const sources=node("div","source-row");c.links.forEach(([label,url])=>sources.append(anchor(label,url)));notes.append(sources);
@@ -133,38 +160,101 @@
   q("#reset").addEventListener("click",()=>{elapsed=0;pause();clockface();jump(0,false);});
   q("#prev").addEventListener("click",()=>jump(active-1,true));
   q("#next").addEventListener("click",()=>jump(active+1,true));
-  q(".intro .primary").addEventListener("click",e=>{e.preventDefault();elapsed=0;pause();jump(0,false);q("#pace").click();});
+  q("#start-talk").addEventListener("click",e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();elapsed=0;pause();jump(0,false);q("#pace").click();
+  });
   mark(0);
-  function openDestination(){
-    const id=location.hash.slice(1);
-    const target=document.getElementById(id);
-    const fold=["research","role"].includes(id)?document.getElementById(id+"-fold"):target?.closest("details");
-    if(fold)fold.open=true;
-    const index=entries.findIndex(a=>a.id===id);if(index>=0){select(index,true);return;}
-  }
-  openDestination();window.addEventListener("hashchange",openDestination);
 
   const corpus=x=>JSON.stringify(x).toLocaleLowerCase();
-  function role(){
-    const root=q("#requirements");root.replaceChildren();
-    const term=q("#role-search").value.toLocaleLowerCase().trim();
-    const rows=window.INTERVIEW_ROLE.filter(r=>term.split(/\s+/).every(t=>corpus(r).includes(t)));
-    q("#role-count").textContent=rows.length+" topics";
-    if(!rows.length)root.append(node("p","empty","No matching topic. Try a tool, a qualification, or a responsibility."));
-    for(const group of new Set(rows.map(r=>r.group))){
-      const block=node("div","rolegroup");block.append(node("h3","",group));
-      for(const row of rows.filter(r=>r.group===group)){
-        const d=node("details");d.open=!!term;d.append(node("summary","",row.title));
-        const content=node("div","role-content");
-        for(const [h,body] of [["Experience",row.record],[row.title.includes("eligibility")?"For the interview":"At TITAN",row.design]]){
-          const part=node("div");part.append(node("h4","",h),node("p","",body));
-          if(h==="Experience")part.append(anchor(row.source[0],row.source[1],"textlink"));content.append(part);
-        }
-        d.append(content);block.append(d);
-      }
-      root.append(block);
+  const roleSearch=q("#role-search"),picker=q("#role-picker"),answer=q("#requirements");
+  const previousRole=q("#role-prev"),nextRole=q("#role-next");
+  let matches=roles,selectedRole=byRole.get("r05")||roles[0];
+  function renderAnswer(){
+    const row=selectedRole,position=matches.indexOf(row),hasRow=position>=0;
+    const searching=!!roleSearch.value.trim();
+    q("#role-clear").hidden=!searching;
+    q("#role-count").textContent=searching
+      ? matches.length+" of "+roles.length+" requirements match"
+      : "Question "+(position+1)+" of "+roles.length;
+    previousRole.disabled=position<=0;nextRole.disabled=!hasRow||position>=matches.length-1;
+    picker.disabled=!hasRow;answer.replaceChildren();
+    if(!hasRow){
+      answer.append(node("p","empty","No matching requirements. Try a different topic."));return;
     }
-  }q("#role-search").addEventListener("input",role);role();
+    picker.value=row.id;
+    document.querySelectorAll(".return-fit").forEach(a=>a.href=roleHash(row.id));
+    const sheet=node("article","role-answer");sheet.id=roleHash(row.id).slice(1);
+    const head=node("header","role-answer-head");
+    const heading=node("h3","",row.title);heading.id=sheet.id+"-title";
+    sheet.setAttribute("aria-labelledby",heading.id);
+    head.append(node("p","role-category",row.group),heading);sheet.append(head);
+    const copy=node("div","answer-columns");
+    for(const [label,value] of [[row.recordLabel||"My experience",row.record],[row.designLabel||"What I would do at TITAN",row.design]]){
+      if(!value)continue;
+      const part=node("div","answer-part");part.append(node("h4","",label),node("p","",value));copy.append(part);
+    }
+    sheet.append(copy);
+    const links=node("div","answer-links"),chapter=chapterFor(row);
+    for(const source of [row.source,...(row.sources||[])]){
+      if(source?.[0]&&source[1])links.append(anchor(source[0],source[1],"answer-source"));
+    }
+    if(chapter)links.append(anchor("Talk chapter · "+chapter.nav,"#c-"+chapter.id));
+    const lab=row.lab===undefined?chapter?.lab:row.lab;
+    if(lab&&window.INTERVIEW_LAB_IDS?.includes(lab))links.append(labButton(lab,"Open project demo"));
+    if(links.childElementCount)sheet.append(links);answer.append(sheet);
+  }
+  function filterRoles(preferred){
+    const words=roleSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    matches=roles.filter(r=>{
+      const visible=[r.group,r.title,r.record,r.design,r.recordLabel,r.designLabel].filter(Boolean).join(" ").toLocaleLowerCase();
+      return words.every(w=>visible.includes(w));
+    });
+    const groups=new Map();picker.replaceChildren();
+    for(const row of matches){
+      if(!groups.has(row.group)){const optgroup=node("optgroup");optgroup.label=row.group;groups.set(row.group,optgroup);picker.append(optgroup);}
+      const option=node("option","",row.title);option.value=row.id;groups.get(row.group).append(option);
+    }
+    selectedRole=matches.includes(preferred)?preferred:matches[0];
+    renderAnswer();
+  }
+  function writeRoleUrl(){
+    const url=new URL(location.href);url.searchParams.delete("demo");url.hash=selectedRole?roleHash(selectedRole.id):"role";
+    history.replaceState(null,"",url);
+  }
+  function chooseRole(row){
+    if(!row)return;
+    selectedRole=row;renderAnswer();writeRoleUrl();
+  }
+  roleSearch.addEventListener("input",()=>{filterRoles(selectedRole);writeRoleUrl();});
+  q("#role-clear").addEventListener("click",()=>{
+    roleSearch.value="";filterRoles(selectedRole||byRole.get("r05"));writeRoleUrl();roleSearch.focus();
+  });
+  picker.addEventListener("change",()=>chooseRole(byRole.get(picker.value)));
+  previousRole.addEventListener("click",()=>chooseRole(matches[matches.indexOf(selectedRole)-1]));
+  nextRole.addEventListener("click",()=>chooseRole(matches[matches.indexOf(selectedRole)+1]));
+  filterRoles(selectedRole);
+  function openDestination(){
+    const id=location.hash.slice(1),selected=id.startsWith("role-")&&byRole.get(id.slice(5));
+    if(selected){
+      roleSearch.value="";filterRoles(selected);
+      q("#role").scrollIntoView({block:"start",behavior:"instant"});
+      q("#role-title").focus({preventScroll:true});return;
+    }
+    if((id==="role"||id==="role-fold")&&roleSearch.value){
+      roleSearch.value="";filterRoles(selectedRole);
+    }
+    const target=document.getElementById(id);
+    if(target&&id==="huawei-reference"){
+      const chapter=target.closest(".story-entry");
+      select(entries.indexOf(chapter),false);target.scrollIntoView({block:"start",behavior:"instant"});
+      target.focus({preventScroll:true});return;
+    }
+    const fold=id==="research"?q("#research-fold"):target?.closest("details");
+    if(fold)fold.open=true;
+    const index=entries.findIndex(a=>a.id===id);if(index>=0)select(index,true);
+  }
+  openDestination();window.addEventListener("hashchange",openDestination);
 
   const travel=q("#travel-list");archive.travel.forEach(r=>{
     const el=node("div","travel-item");el.append(node("h3","",r.place),node("p","",r.detail),anchor("Record",r.url,"textlink"));travel.append(el);
@@ -173,6 +263,9 @@
   function activityLink(value, sourceLabel) {
     const url=typeof value==="string"?value:value?.url;
     if(!url)return null;
+    if(url==="#huawei-reference"&&document.getElementById("huawei-reference")){
+      return {url,isPost:false,label:(typeof value==="object"&&value.title)||sourceLabel||"Huawei employment reference"};
+    }
     let remote;
     try {remote=new URL(url);} catch {return null;}
     if(!["https:","http:"].includes(remote.protocol))return null;
@@ -204,10 +297,11 @@
     activityList=q("#event-list"), activityCount=q("#event-count");
   function renderActivities(){
     const words=searchActivities.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-    const linked=sourceFilter.value==="linkedin";
-    const selected=activities.filter(({record,hasPost})=>(!linked||hasPost)&&words.every(word=>corpus(record).includes(word)));
+    const filter=sourceFilter.value;
+    const selected=activities.filter(({record,hasPost})=>
+      (filter!=="linkedin"||hasPost)&&(filter!=="role"||byRole.has(record.role))&&words.every(word=>corpus(record).includes(word)));
     const allCount=activities.length,linkedCount=activities.filter(a=>a.hasPost).length;
-    activityCount.textContent=words.length||linked
+    activityCount.textContent=words.length||filter
       ? selected.length+" of "+allCount+" activities"
       : allCount+" activities · "+linkedCount+" with a LinkedIn post";
     const fragment=document.createDocumentFragment();
@@ -226,6 +320,11 @@
       const heading=node("h3","",record.title);
       body.append(heading,node("p","activity-place",record.place),node("p","activity-detail",record.detail));
       const refs=node("div","itemlinks");
+      const matchedRole=byRole.get(record.role);
+      if(matchedRole){
+        const fit=anchor("Role fit",roleHash(matchedRole.id),"activity-fit");
+        fit.setAttribute("aria-label","Role fit — "+matchedRole.title);refs.append(fit);
+      }
       links.forEach(({label,url})=>{
         const link=anchor(label,url);link.setAttribute("aria-label",label+" — "+record.title);refs.append(link);
       });
