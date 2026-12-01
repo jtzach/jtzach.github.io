@@ -25,59 +25,123 @@
     return a;
   };
 
-  q(".hero-figure img").alt="Ioannis points to a geometry construction while colleagues follow his talk in Munich.";
-  q("#hero-caption").textContent="Presenting geometric reasoning research at Huawei, Munich";
+  const dimensions={
+    "acl-san-diego.jpg":[800,450],"bmw-group.jpg":[741,989],"bmw-supervision.jpg":[800,450],
+    "bmw-visit-portrait-a.jpg":[556,989],"bmw-visit-portrait-b.jpg":[556,989],"bmw-visit.jpg":[1756,989],
+    "dimva.jpg":[1152,1536],"huawei-seminar.jpg":[800,600],"imc-first-prize.jpg":[298,424],
+    "rebrain.jpg":[768,1024],"shenzhen.jpg":[800,450],"sixt-portrait.jpg":[556,989],
+    "sixt-stage.jpg":[556,989],"sixt-team.jpg":[1597,816],"warehouse.jpg":[762,482]
+  };
+  const nav=q("#chapter-nav"), story=q("#chapter");
   let active=0, elapsed=0, began=0, tick=0;
-  const nav=q("#chapter-nav");
-  chapters.forEach((c,i) => {
-    const b=node("button");b.type="button";b.append(node("span","",stamp(c.start)),document.createTextNode(c.nav));
-    b.addEventListener("click",()=>select(i,true));nav.append(b);
-  });
-  function draw(){
-    const c=chapters[active];
-    [...nav.children].forEach((b,i)=>b.setAttribute("aria-current",String(i===active)));
-    const wrap=q("#chapter");wrap.replaceChildren();
-    const media=node("div","chapter-media");
-    if(c.photo){
-      const im=node("img",["imc-first-prize.jpg","warehouse.jpg","sixt-stage.jpg"].includes(c.photo)?"contain":"");
-      im.src="assets/"+c.photo;im.alt=c.alt; media.append(im);
-      if(c.lab==="sixt"){
-        media.classList.add("photo-pair");const portrait=node("img","sixt-portrait");portrait.src="assets/sixt-portrait.jpg";portrait.alt="Ioannis at the SIXT Academy during the hackathon";media.append(portrait);
-      }
-    }else{
-      const flow=node("div","diagram");["Stock records","Reorder rules","Cited alert","Planner approval"].forEach((s,i)=>{if(i) flow.append(node("i","","›"));flow.append(node("span","",s))});media.append(flow);
+  const entries=[], tiles=[];
+  function figureFor(photos){
+    const figure=node("figure","story-figure"), open=anchor("","#","photo-open");
+    const large=node("img","story-image");large.loading="lazy";large.decoding="async";open.append(large);
+    open.target="_blank";open.rel="noopener";
+    const caption=node("figcaption");figure.append(open,caption);
+    const buttons=[];
+    function display(i){
+      const p=photos[i], [w,h]=dimensions[p.file];
+      figure.style.setProperty("--photo-ratio",String(w/h));
+      figure.style.setProperty("--photo-width",w+"px");
+      figure.className="story-figure "+(p.file==="imc-first-prize.jpg"?"document":h>w?"portrait":"landscape");
+      large.width=w;large.height=h;large.alt=p.alt;large.src="assets/"+p.file;
+      open.href=large.src;open.setAttribute("aria-label","Open full image: "+p.alt);
+      caption.textContent=p.caption;
+      buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
     }
-    const copy=node("div","chapter-copy");
-    copy.append(node("div","chapter-meta",stamp(c.start)+" – "+stamp(c.end)+(c.cap?"  /  "+c.cap:"")),node("h3","",c.title),node("p","",c.body));
-    const links=node("div","source-row");if(c.lab) links.append(labButton(c.lab,"Try this demo"));
-    c.links.forEach(([label,url])=>links.append(anchor(label,url)));copy.append(links);
-    const notes=window.INTERVIEW_NOTES?.[active];
-    if(notes?.length){
-      const box=node("details","notes");box.append(node("summary","","Speaker notes"));
-      for(const line of notes)box.append(node("p","",line));copy.append(box);
+    if(photos.length>1){
+      const strip=node("div","photo-strip");strip.setAttribute("role","group");strip.setAttribute("aria-label","Choose a photograph");
+      photos.forEach((p,i)=>{
+        const b=node("button","photo-choice");b.type="button";b.setAttribute("aria-label","Show "+p.label);
+        const thumb=node("img");thumb.src="assets/thumbs/"+p.file;thumb.alt="";thumb.loading="lazy";
+        b.append(thumb,node("span","",p.label));b.addEventListener("click",()=>display(i));buttons.push(b);strip.append(b);
+      });figure.append(strip);
     }
-    wrap.append(media,copy);
-    q("#prev").disabled=active===0;q("#next").disabled=active===chapters.length-1;
-    const current=nav.children[active];
-    if(current && nav.scrollWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,current.offsetLeft-nav.firstElementChild.offsetLeft-nav.clientWidth/3);
+    display(0);return figure;
   }
-  function select(index,seek){
-    if(index<0||index>=chapters.length)return;
-    active=index;if(seek&&tick){elapsed=chapters[index].start;began=Date.now()-elapsed*1000;clockface();}draw();
+  chapters.forEach((c,i)=>{
+    const target="c-"+c.id, tile=anchor("","#"+target,"chapter-tile");tile.dataset.index=i;
+    const thumb=node("img","slide-thumb");thumb.src="assets/slides/"+String(i+1).padStart(2,"0")+".jpg";thumb.alt="";thumb.width=520;thumb.height=293;
+    tile.append(thumb,node("span","tile-time",stamp(c.start)),node("strong","",c.nav));tiles.push(tile);nav.append(tile);
+    tile.addEventListener("click",()=>select(i,true));
+    const article=node("article","story-entry"+(c.layout==="portrait"||c.id==="bmw-robotics"?" portrait-layout":""));
+    article.id=target;article.setAttribute("aria-labelledby",target+"-title");entries.push(article);
+    const head=node("header","story-heading"),title=node("h3","",c.title);title.id=target+"-title";
+    head.append(node("span","chapter-time",stamp(c.start)+" – "+stamp(c.end)),title);
+    article.append(head,node("p","story-lead",c.lead));
+    if(c.photos)article.append(figureFor(c.photos));
+    else{
+      const flow=node("div","diagram");flow.setAttribute("aria-label","Proposed maintenance planning workflow");
+      ["Stock records","Reorder rules","Cited alert","Planner approval"].forEach((label,i)=>{
+        if(i){const arrow=node("i","","›");arrow.setAttribute("aria-hidden","true");flow.append(arrow);}
+        flow.append(node("span","",label));
+      });article.append(flow);
+    }
+    article.append(node("p","story-result",c.result));
+    const actions=node("div","story-actions");
+    if(c.lab){const demo=labButton(c.lab,"Try the demo");actions.append(demo);}
+    if(!c.lab&&c.links.length)actions.append(anchor(c.links[0][0],c.links[0][1],"textlink"));article.append(actions);
+    const notes=node("details","notes");notes.append(node("summary","","Speaker notes and sources"));
+    for(const line of window.INTERVIEW_NOTES?.[i]||[])notes.append(node("p","",line));
+    const sources=node("div","source-row");c.links.forEach(([label,url])=>sources.append(anchor(label,url)));notes.append(sources);
+    article.append(notes);story.append(article);
+  });
+  const control=q(".story-controls");
+  function mark(i){
+    active=i;tiles.forEach((a,j)=>{if(j===i)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+    q("#prev").disabled=i===0;q("#next").disabled=i===chapters.length-1;
   }
   function clockface(){q("#clock").textContent=stamp(elapsed);}
+  function select(index,seek){
+    if(index<0||index>=entries.length)return;mark(index);
+    if(seek&&tick){elapsed=chapters[index].start;began=Date.now()-elapsed*1000;clockface();}
+  }
+  function jump(index,seek){
+    if(index<0||index>=entries.length)return;select(index,seek);
+    const url=new URL(location.href);url.hash=entries[index].id;url.searchParams.delete("demo");history.replaceState(null,"",url);
+    entries[index].scrollIntoView({block:"start",behavior:"instant"});
+  }
+  let scrollQueued=false;
+  window.addEventListener("scroll",()=>{
+    if(tick||scrollQueued)return;scrollQueued=true;
+    requestAnimationFrame(()=>{
+      scrollQueued=false;
+      const line=q(".masthead").getBoundingClientRect().height+control.offsetHeight+55;
+      if(story.getBoundingClientRect().top>line||story.getBoundingClientRect().bottom<=line)return;
+      const pos=entries.findIndex(a=>a.getBoundingClientRect().bottom>line);
+      if(pos>=0&&pos!==active)mark(pos);
+    });
+  },{passive:true});
   function pause(){clearInterval(tick);tick=0;q("#pace").textContent=elapsed>=900?"Start again":elapsed?"Resume":"Start timer";}
   q("#pace").addEventListener("click",()=>{
     if(tick){pause();return}
-    if(elapsed>=900){elapsed=0;select(0,false)}
+    if(elapsed>=900){elapsed=0;jump(0,false);}
     if(elapsed<chapters[active].start||elapsed>=chapters[active].end)elapsed=chapters[active].start;
     began=Date.now()-elapsed*1000;clockface();q("#pace").textContent="Pause";
-    tick=setInterval(()=>{elapsed=Math.min(900,Math.floor((Date.now()-began)/1000));clockface();
-      const index=chapters.findIndex(c=>elapsed>=c.start&&elapsed<c.end);if(index>=0&&index!==active)select(index,false);if(elapsed>=900)pause();},240);
+    tick=setInterval(()=>{
+      elapsed=Math.min(900,Math.floor((Date.now()-began)/1000));clockface();
+      const index=chapters.findIndex(c=>elapsed>=c.start&&elapsed<c.end);
+      if(index>=0&&index!==active){
+        const bounds=story.getBoundingClientRect();
+        if(bounds.top<window.innerHeight&&bounds.bottom>160)jump(index,false);else mark(index);
+      }
+      if(elapsed>=900)pause();
+    },240);
   });
-  q("#reset").addEventListener("click",()=>{elapsed=0;pause();clockface();select(0,false);});
-  q("#prev").addEventListener("click",()=>select(active-1,true));q("#next").addEventListener("click",()=>select(active+1,true));draw();
-  q(".intro .primary").addEventListener("click",()=>{if(!tick){elapsed=0;select(0,false);q("#pace").click();}});
+  q("#reset").addEventListener("click",()=>{elapsed=0;pause();clockface();jump(0,false);});
+  q("#prev").addEventListener("click",()=>jump(active-1,true));
+  q("#next").addEventListener("click",()=>jump(active+1,true));
+  q(".intro .primary").addEventListener("click",e=>{e.preventDefault();elapsed=0;pause();jump(0,false);q("#pace").click();});
+  mark(0);
+  function openDestination(){
+    const id=location.hash.slice(1);
+    const fold=["events","research","role"].includes(id)?document.getElementById(id+"-fold"):null;
+    if(fold)fold.open=true;
+    const index=entries.findIndex(a=>a.id===id);if(index>=0){select(index,true);return;}
+  }
+  openDestination();window.addEventListener("hashchange",openDestination);
 
   const corpus=x=>JSON.stringify(x).toLocaleLowerCase();
   function role(){
