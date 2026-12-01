@@ -269,7 +269,7 @@ window.INTERVIEW_RESEARCH = {
       "role": "q05"
     },
     {
-      "title": "Publishing the LLM-PDM mobility study",
+      "title": "Announcing the LLM-PDM mobility study",
       "date": "25 Feb 2026",
       "place": "Communications in Transportation Research",
       "detail": "I shared our journal study of how closely language-model personas replicate observed preferences in a German mobility survey. My co-authors were Santhanakrishnan Narayanan and Constantinos Antoniou.",

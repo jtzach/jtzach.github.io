@@ -19,6 +19,8 @@
     mapf:"https://jtzach.github.io/LLMs4MAPF/#chapter-5",
     perses:"https://doi.org/10.1145/3708821.3736189",
     arcadi:"https://jtzach.github.io/assets/documents/dimva-2026-agent-security.pdf",
+    thesis:"https://doi.org/10.26240/heal.ntua.28317",
+    titanReport:"https://www.titanmaterials.com/wp-content/uploads/2026/04/Integrated-Annual-Report-2025_EN.pdf#page=189",
     virtue:"https://jtzach.github.io/Aristotle-Virtue-Map/",
     imc:"https://www.imc-math.org.uk/?act=results&by=p8&year=2021",
     acl:"https://aclanthology.org/people/ioannis-tzachristas/",
@@ -56,16 +58,16 @@
     byId("video-cards").append(card);
   }
   const chapters = [
-    {id:"opening",name:"Meeting TITAN",start:0,line:"At Rebrain Greece in Munich, I discussed the AI Architect position with Niki Koutsiviti, TITAN’s Talent Management Manager.",links:[["Rebrain Greece photograph","assets/rebrain.jpg"]]},
+    {id:"opening",name:"From my thesis to TITAN",start:0,line:"My NTUA thesis explored how an agent selects and calls an API. At Rebrain Greece in Munich, I discussed the AI Architect role with Niki Koutsiviti, TITAN’s Talent Management Manager.",links:[["NTUA thesis",sources.thesis],["Rebrain Greece photograph","assets/rebrain.jpg"]]},
     {id:"olympiads",name:"Olympiads and coaching",start:45,line:"I won first prize at IMC 2021 and returned to Bulgaria in 2026 as TUM’s team leader.",links:[["Official IMC results",sources.imc]]},
     {id:"huawei",name:"My work at Huawei",start:120,line:"I progressed from intern to doctoral researcher and supervised the LLM-driven vulnerability detection project published at ACM AsiaCCS.",links:[["AsiaCCS paper",sources.perses],["Huawei reference","#huawei-reference"]]},
-    {id:"agent-security",name:"Agent permissions at Huawei",start:210,line:"ARCADI measured when an agent followed access rules and still completed the authorized task.",links:[["Original DIMVA poster",sources.arcadi]]},
+    {id:"agent-security",name:"ARCADI and agent permissions",start:210,line:"Aifen Sui and I tested whether an agent could keep its approved plan, protect restricted data and still finish the user’s task.",links:[["ARCADI case study","#arcadi"],["DIMVA poster paper",sources.arcadi]]},
     {id:"bmw-retrofits",name:"BMW and tabular data",start:285,line:"In Aina Vila Pons’s retrofit study, tree ensembles were the strongest standalone models on the industrial tables.",links:[["Tabular-data preprint",sources.tabular],["Thesis defense",media.videos[0].url]]},
-    {id:"bmw-robotics",name:"BMW robot planning",start:375,line:"In my second BMW supervision, we tested which warehouse robot the planner should route first.",links:[["Open the original MAPF Lab",sources.mapf]]},
+    {id:"bmw-robotics",name:"BMW robot planning",start:375,line:"I designed a workflow for human review of model-drafted rules. In the published benchmark, we tested the model’s choice of robot planning order.",links:[["BMW case study","#mapf"],["Original MAPF Lab",sources.mapf]]},
     {id:"sixt",name:"The SIXT Hackathon",start:465,line:"I co-organized the 2026 hackathon, designed the enterprise data challenge and coached the teams.",links:[["Original SIXT challenge",sources.sixt]]},
     {id:"mathematics",name:"LLMs and mathematics",start:555,line:"I presented at ACL in San Diego. My Erdős #1040 preprint proposes a proof for the capacity-one case, which awaits independent verification.",links:[["ACL papers",sources.acl],["Erdős preprint",sources.erdos]]},
-    {id:"plant-pilot",name:"A proposed TITAN pilot",start:645,line:"My proposed first use case is a spare-parts alert that lets a plant planner inspect the source records before acting.",links:[["Related industrial work","#project-retrofit"]]},
-    {id:"adoption",name:"How to evaluate the pilot",start:765,line:"I would review missed shortages, false alerts and cost per reviewed alert with the plant before proposing a second site.",links:[["Industry experience","#role"]]}
+    {id:"plant-pilot",name:"A proposed TITAN pilot",start:645,line:"I would build on TITAN’s spare-parts optimizer with a read-only assistant that explains an existing recommendation and cites the underlying records.",links:[["Pilot and company sources","#titan-fit"],["TITAN’s annual report",sources.titanReport]]},
+    {id:"adoption",name:"How to evaluate the pilot",start:765,line:"Plant planners would label past cases. I would test on held-back cases and measure source accuracy, permission errors, review time and cost.",links:[["Pilot evaluation","#titan-fit"]]}
   ];
   const stamp = s => String(Math.floor(s / 60)).padStart(2,"0") + ":" + String(s % 60).padStart(2,"0");
   const picker = byId("chapter-picker"), image = byId("slide-image");
@@ -160,6 +162,17 @@
   function scrollToSection(id) { requestAnimationFrame(() => byId(id)?.scrollIntoView({block:"start"})); }
   function route() {
     const url = new URL(location.href), id = url.hash.slice(1), oldDemo = url.searchParams.get("demo");
+    if (id === "timeline") scrollToSection("projects");
+    if (id === "arcadi" || id === "mapf") {
+      const arcadi = id === "arcadi";
+      byId("bmw-case").hidden = arcadi;
+      byId("arcadi").hidden = !arcadi;
+      for (const [name, selected] of [["choose-mapf", !arcadi], ["choose-arcadi", arcadi]]) {
+        if (selected) byId(name).setAttribute("aria-current","true");
+        else byId(name).removeAttribute("aria-current");
+      }
+      scrollToSection("mapf");
+    }
     const oldTarget = oldDemo && (!id || id === "demos") ? (oldDemo === "tabular" ? "retrofit" : oldDemo) : null;
     let mapped;
     if (oldTarget) {

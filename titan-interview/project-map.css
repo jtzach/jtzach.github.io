@@ -9,6 +9,17 @@
 #project-map, #project-map *, #project-map *::before, #project-map *::after {
   box-sizing: border-box;
 }
+.pm-views {
+  display: inline-flex; gap: .14rem; padding: .18rem; margin-bottom: 1.05rem;
+  border: 1px solid #bdcbc1; border-radius: .4rem; background: #eaf0e8;
+}
+.pm-view {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.4rem;
+  padding: .37rem 1.05rem; border-radius: .27rem; color: var(--pm-ink);
+  font-size: .92rem; font-weight: 640; text-decoration: none;
+}
+.pm-view[aria-current] { background: #174e46; color: white; }
+.pm-view:hover { text-decoration: underline; text-underline-offset: .18em; }
 .pm-filters {
   display: grid;
   grid-template-columns: minmax(12rem, 1.65fr) minmax(10rem, 1fr) minmax(10rem, 1fr);
@@ -35,6 +46,38 @@
   background-repeat: no-repeat; background-size: .28rem .28rem;
 }
 .pm-status { min-height: 2.9rem; display: flex; align-items: center; gap: 1.15rem; }
+.pm-status:has(.pm-order:not([hidden])) { flex-wrap: wrap; gap: .4rem .85rem; padding-block: .65rem; }
+.pm-order { margin-inline-start: auto; display: flex; align-items: center; gap: .5rem; }
+.pm-order .pm-label { font-size: .85rem; }
+.pm-order select { font-size: .88rem; height: 2.35rem; padding-block: .25rem; }
+.pm-timeline { display: grid; }
+.pm-year {
+  display: grid; grid-template-columns: minmax(4.5rem, .15fr) minmax(0, 1fr);
+  column-gap: 1.8rem; border-top: 1px solid #b7c8bf; padding: .6rem 0 1.25rem;
+}
+.pm-year .pm-year-heading {
+  margin: .55rem 0; font: 400 clamp(1.7rem, 3.2vw, 2.8rem)/1.07 Georgia, serif;
+  letter-spacing: -.045em; overflow-wrap: anywhere;
+}
+.pm-time-list { list-style: none; padding: 0 0 0 1.2rem; margin: 0; position: relative; }
+.pm-time-list::before { content: ""; position: absolute; inset: .15rem auto .3rem .28rem; width: 1px; background: #b7c8bf; }
+.pm-milestone {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(9.5rem, 1fr);
+  align-items: center; gap: .45rem 1.2rem; padding: .68rem 0;
+}
+.pm-milestone + .pm-milestone { border-top: 1px solid #d6dfd8; }
+.pm-milestone::before {
+  content: ""; position: absolute; left: -1.14rem; width: .44rem; height: .44rem;
+  border-radius: 50%; border: 1px solid var(--pm-tone); background: var(--pm-paper);
+}
+.pm-time-node { grid-template-columns: 4.8rem minmax(0, 1fr); align-items: center; gap: .7rem; }
+.pm-time-node .pm-thumb { aspect-ratio: 1.67; }
+.pm-time-name, .pm-time-record { display: grid; gap: .08rem; min-width: 0; }
+.pm-time-name strong { color: var(--pm-ink); line-height: 1.25; font-size: 1rem; font-weight: 620; }
+.pm-time-name > span, .pm-time-record { color: var(--pm-muted); font-size: .86rem; line-height: 1.4; }
+.pm-time-record time { color: var(--pm-ink); font-weight: 600; }
+.pm-time-record a { color: #355f54; text-underline-offset: .15em; justify-self: start; }
+.pm-time-record a:hover { color: var(--pm-tone); }
 .pm-status .pm-count { color: var(--pm-muted); margin: 0; font-weight: 500; }
 .pm-reset, .pm-close {
   border: 0; color: #225d50; background: transparent; padding: .35rem 0;
@@ -180,6 +223,12 @@
   .pm-nodes { column-gap: .4rem; }
 }
 @media(max-width: 650px) {
+  .pm-year { grid-template-columns: 1fr; gap: .1rem; }
+  .pm-year .pm-year-heading { font-size: 1.6rem; }
+  .pm-milestone { grid-template-columns: minmax(0,1.3fr) minmax(7.7rem,1fr); gap: .45rem; }
+  .pm-time-node { grid-template-columns: 3.55rem minmax(0,1fr); gap: .45rem; }
+  .pm-time-name strong { font-size: .93rem; }
+  .pm-time-name > span, .pm-time-record { font-size: .82rem; }
   .pm-map { grid-template-columns: minmax(0,1fr); gap: .7rem; }
   .pm-nodes, .pm-map-single .pm-nodes { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .pm-dialog { width: min(34rem, calc(100% - 1rem)); max-height: 92dvh; }
@@ -193,6 +242,9 @@
   .pm-related-node:not(:last-child)::after { display:none; }
 }
 @media(max-width: 379px) {
+  .pm-milestone { grid-template-columns: 1fr; }
+  .pm-time-record { margin-inline-start: 4rem; }
+  .pm-order { margin-inline-start: 0; }
   .pm-filters { grid-template-columns: 1fr; gap: .55rem; }
   .pm-nodes, .pm-map-single .pm-nodes { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

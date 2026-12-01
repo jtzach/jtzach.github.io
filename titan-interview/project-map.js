@@ -7,7 +7,9 @@
   const byId = new Map(projects.map(project => [project.id, project]));
   const byCluster = new Map(clusters.map(cluster => [cluster.id, cluster]));
   const partners = [...new Set(projects.flatMap(project => project.partners))].sort((a, b) => a.localeCompare(b));
+  const milestones = window.PROJECT_MILESTONES || {};
   const svgNS = "http://www.w3.org/2000/svg";
+  let view = location.hash === "#timeline" || (location.hash.startsWith("#project-") && history.state?.projectView === "timeline") ? "timeline" : "map";
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -63,7 +65,21 @@
   const field = element("div", "pm-map");
   field.id = "project-map-results";
   for (const control of [search, category.select, partner.select]) control.setAttribute("aria-controls", field.id);
-  mount.append(form, statusBar, field);
+  const navigation = element("nav", "pm-views");
+  navigation.id = "timeline";
+  navigation.setAttribute("aria-label", "Project views");
+  const viewLinks = new Map([["map", "Map"], ["timeline", "Timeline"]].map(([key, label]) => {
+    const link = element("a", "pm-view", label);
+    link.href = key === "timeline" ? "#timeline" : "#projects";
+    link.setAttribute("aria-controls", field.id);
+    navigation.append(link);
+    return [key, link];
+  }));
+  const order = selectField("pm-timeline-order", "Order", "Newest first", [["oldest","Oldest first"]]);
+  order.label.classList.add("pm-order");
+  order.select.setAttribute("aria-controls", field.id);
+  statusBar.append(order.label);
+  mount.append(navigation, form, statusBar, field);
 
   function normalize(value) {
     return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -92,7 +108,8 @@
       .map(word => synonym.get(word) || word);
   }
   const indexed = new Map(projects.map(project => {
-    const text = [project.title, project.fullTitle, project.short, byCluster.get(project.cluster)?.label, ...project.tags,
+    const milestone = milestones[project.id];
+    const text = [project.title, project.fullTitle, project.short, byCluster.get(project.cluster)?.label, milestone?.date, milestone?.label, ...project.tags,
       ...project.partners, ...project.links.map(([label]) => label), ...(project.aliases || [])].join(" ");
     return [project.id, new Set(words(text))];
   }));
@@ -118,7 +135,13 @@
         showProject(project);
       });
     } else {
-      link.addEventListener("click", () => {opener = link;});
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        history.pushState({...history.state, projectView:view}, "", link.hash);
+        showProject(project);
+      });
     }
     return link;
   }
@@ -184,22 +207,95 @@
   }
   const palette = ["#236958", "#a14b31", "#466a93", "#735574", "#83682e", "#526947"];
   const tones = new Map(clusters.map((c, i) => [c.id, palette[i % palette.length]]));
+  const fullDate = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
+  const monthDate = new Intl.DateTimeFormat("en-GB", {month:"long", year:"numeric", timeZone:"UTC"});
+  function displayDate(date) {
+    if (!date) return "";
+    if (date.length === 4) return date;
+    if (date.length === 7) return monthDate.format(new Date(date + "-01T00:00:00Z"));
+    return fullDate.format(new Date(date + "T00:00:00Z"));
+  }
+  function compareMilestones(a, b) {
+    const aParts = milestones[a.id]?.date?.split("-") || [];
+    const bParts = milestones[b.id]?.date?.split("-") || [];
+    const direction = order.select.value === "oldest" ? 1 : -1;
+    for (let i=0; i<3; i++) {
+      if (aParts[i] === bParts[i]) continue;
+      // Partial dates come after more precise dates in the same known period.
+      if (!aParts[i]) return 1;
+      if (!bParts[i]) return -1;
+      return direction * aParts[i].localeCompare(bParts[i]);
+    }
+    return a.title.localeCompare(b.title);
+  }
+  function timelineRow(project) {
+    const record = milestones[project.id];
+    const row = element("li","pm-milestone");
+    row.style.setProperty("--pm-tone", tones.get(project.cluster));
+    const node = projectLink(project);
+    node.classList.add("pm-time-node");
+    const name = element("span","pm-time-name");
+    name.append(element("strong", "", project.title), element("span", "", byCluster.get(project.cluster).label));
+    node.append(thumbnail(project), name);
+    const info = element("div", "pm-time-record");
+    if (record?.date) {
+      const time = element("time", "", displayDate(record.date));
+      time.dateTime = record.date;
+      info.append(time);
+    }
+    if (record?.url) {
+      const source = element("a", "pm-date-source", record.label || "Milestone source");
+      source.href = record.url;
+      source.target = "_blank"; source.rel = "noopener";
+      source.setAttribute("aria-label", (record.label || "Milestone source") + " · " + project.title);
+      info.append(source);
+    } else if (record?.label) info.append(element("span", "", record.label));
+    row.append(node, info);
+    return row;
+  }
+  function timelineYears(list) {
+    const years = new Map();
+    for (const project of list.slice().sort(compareMilestones)) {
+      const year = milestones[project.id]?.date?.slice(0,4) || "Date unconfirmed";
+      if (!years.has(year)) {
+        const group = element("section", "pm-year"), heading = element("h3", "pm-year-heading", year);
+        heading.id = "pm-year-" + (year === "Date unconfirmed" ? "undated" : year);
+        group.setAttribute("aria-labelledby", heading.id);
+        const entries = element("ol","pm-time-list");
+        group.append(heading, entries);
+        years.set(year, {group, entries});
+      }
+      years.get(year).entries.append(timelineRow(project));
+    }
+    return [...years.values()].map(({group}) => group);
+  }
   function renderMap() {
     const query = words(search.value);
     const filtered = projects.filter(project => matches(project, query));
     observer.disconnect();
-    const groups = [];
-    for (const cluster of clusters) {
-      const list = filtered.filter(p => p.cluster === cluster.id);
-      if (list.length) groups.push(makeGroup(cluster, list));
+    const byYear = view === "timeline";
+    const groups = byYear ? timelineYears(filtered) : [];
+    if (!byYear) {
+      for (const cluster of clusters) {
+        const list = filtered.filter(p => p.cluster === cluster.id);
+        if (list.length) groups.push(makeGroup(cluster, list));
+      }
     }
-    field.classList.toggle("pm-map-single", groups.length === 1);
+    for (const [key,link] of viewLinks) {
+      if (key === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    order.label.hidden = !byYear;
+    field.className = byYear ? "pm-timeline" : "pm-map";
+    field.classList.toggle("pm-map-single", !byYear && groups.length === 1);
     field.replaceChildren(...groups);
-    for (const group of groups) observer.observe(group);
+    if (!byYear) for (const group of groups) observer.observe(group);
     if (!groups.length) field.append(element("p", "pm-empty", "No projects match these filters."));
     reset.hidden = !search.value && !category.select.value && !partner.select.value;
-    count.textContent = filtered.length + (filtered.length === 1 ? " project" : " projects") + (groups.length ? " in " + groups.length + (groups.length === 1 ? " area" : " areas") : "");
+    const areas = new Set(filtered.map(p => p.cluster)).size;
+    count.textContent = filtered.length + (filtered.length === 1 ? " project" : " projects") + (areas ? " in " + areas + (areas === 1 ? " area" : " areas") : "");
   }
+  order.select.addEventListener("change", renderMap);
   search.addEventListener("input", renderMap);
   category.select.addEventListener("change", renderMap);
   partner.select.addEventListener("change", renderMap);
@@ -281,13 +377,19 @@
   function handleFragment() {
     const key = location.hash.startsWith("#project-") ? location.hash.slice(9) : "";
     const project = byId.get(key);
+    const requestedView = location.hash === "#timeline" ? "timeline" : location.hash === "#projects" ? "map" :
+      project && history.state?.projectView;
+    if (requestedView && view !== requestedView) {
+      view = requestedView;
+      renderMap();
+    }
     if (project) showProject(project);
     else if (dialog.open) dialog.close();
   }
   function dismiss() {
     if (!dialog.open) return;
     const target = opener?.isConnected ? opener : [...field.querySelectorAll(".pm-node")].find(node => node.dataset.project === current?.id);
-    history.replaceState(history.state, "", "#projects");
+    history.replaceState(history.state, "", view === "timeline" ? "#timeline" : "#projects");
     dialog.close();
     (target || search).focus();
     opener = null;

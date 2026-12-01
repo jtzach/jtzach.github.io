@@ -17,11 +17,11 @@
   const projects = [
     project("mapf", "BMW MAPF Lab", "industry", {
       fullTitle:"Can Large Language Models Help Solve Multi-Agent Path Finding?",
-      short:"I supervised the BMW project testing whether an LLM can choose which warehouse robot a planner routes first.",
+      short:"I supervised the TUM–BMW study of model-proposed robot priorities. A classical planner generates routes, which an independent check tests for conflicts.",
       tags:["Robotics","Planning","Supervision"], partners:["BMW","TUM"],
       aliases:["warehouse routing", "multi-agent pathfinding", "multi agent path finding", "robots"],
       image:"assets/watch/mapf-lab.jpg", alt:"The original MAPF Lab warehouse grid and routing controls",
-      links:[["Open MAPF Lab","https://jtzach.github.io/LLMs4MAPF/#chapter-5"], repo("LLMs4MAPF")], related:["retrofit","condroute"]
+      links:[["Open MAPF Lab","https://jtzach.github.io/LLMs4MAPF/#chapter-5"],["My architecture case study","#mapf"],repo("LLMs4MAPF")], related:["retrofit","condroute"]
     }),
     project("retrofit", "LLMs on Tabular Data", "industry", {
       fullTitle:"LLMs on Tabular Data with Limited Semantics: Evidence from Industrial Car Retrofit Prediction",
@@ -47,10 +47,11 @@
     }),
     project("arcadi", "ARCADI", "agents", {
       fullTitle:"Securing the Control & Data Flows of LLM Agents via Dual-LLM & Taint-Tracking",
-      short:"At DIMVA I presented our comparison of five agent safeguards. The work led to guardrails embedded in Huawei’s ecosystem.",
+      short:"Aifen Sui and I compared five designs for controlling agent permissions across eleven scenarios. I presented the results at DIMVA. This work led to guardrails embedded in Huawei’s ecosystem.",
       tags:["Agent governance","Access control","Benchmarks"], partners:["Huawei"],
       image:"assets/dimva.jpg", alt:"Ioannis presenting the ARCADI poster at DIMVA",
-      links:[["Poster paper","https://jtzach.github.io/assets/documents/dimva-2026-agent-security.pdf"],["DIMVA 2026","https://www.dimva.org/dimva2026/"]], related:["perses","api"]
+      aliases:["provenance","taint tracking","plan confinement","tool permissions","policy enforcement","Aifen Sui"],
+      links:[["Poster paper","https://jtzach.github.io/assets/documents/dimva-2026-agent-security.pdf"],["Architecture case study","#arcadi"],["Benchmark repository","https://github.com/jtzach/ARCADI#readme"]], related:["perses","api"]
     }),
     project("perses", "Perses at AsiaCCS", "agents", {
       fullTitle:"Perses: Unlocking Privilege Escalation for Small LLMs via Extensible Heterogeneity",

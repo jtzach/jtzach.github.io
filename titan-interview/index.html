@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#113c40">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='10' width='64' height='64' fill='%23113c40'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='white' font-family='Georgia' font-size='32'%3EIT%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="project-map.css">
-  <script defer src="research.js"></script><script defer src="media.js"></script><script defer src="catalog.js"></script><script defer src="project-map.js"></script><script defer src="portfolio.js"></script>
+  <script defer src="research.js"></script><script defer src="media.js"></script><script defer src="catalog.js"></script><script defer src="project-dates.js"></script><script defer src="project-map.js"></script><script defer src="portfolio.js"></script>
 </head>
 <body>
 <a class="skip-site" href="#main">Skip to content</a>
 <header class="sitebar"><div class="frame bar-inner">
   <a class="brand" href="#main" aria-label="Ioannis Tzachristas, introduction"><span class="monogram">IT</span><span>Ioannis Tzachristas</span></a>
-  <nav aria-label="Main navigation"><a href="#projects">Project map</a><a href="#mapf">BMW lab</a><a href="#videos">Videos</a><a href="#talk">Talk</a><a href="#events">Archive</a></nav>
+  <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#mapf">Case studies</a><a href="#videos">Videos</a><a href="#talk">Talk</a><a href="#events">Archive</a></nav>
   <a class="nav-slides" href="downloads/TITAN-Interview.pdf">Slides <span>PDF</span></a>
 </div></header>
 <main id="main">
@@ -21,21 +21,34 @@
   <div class="portrait-copy"><p class="kicker">TITAN Group · AI Architect interview</p>
   <h1>Ioannis<br><em>Tzachristas</em></h1>
   <p class="bioline">Lecturer and researcher at the Technical University of Munich</p>
-  <p class="intro-line">I supervised AI projects with BMW and Huawei and co-organized the SIXT Hackathon. My work spans industrial data, agent security and mathematical reasoning.</p>
+  <p class="intro-line">My NTUA thesis explored how a language model chooses and calls an API. I went on to supervise AI projects with BMW and Huawei and co-organize the SIXT Hackathon.</p>
   <div class="primary-actions"><a class="solid-link" href="#projects">Explore my projects</a><a class="quiet-link" href="#talk">View the 15-minute talk</a></div></div>
   <figure class="hero-photo"><a href="assets/hero.jpg" target="_blank" rel="noopener"><img src="assets/hero.jpg" alt="Ioannis explaining a geometry construction at Huawei’s research seminar in Munich" width="800" height="600" fetchpriority="high"></a><figcaption>Geometric reasoning seminar <span>Huawei · Munich</span></figcaption></figure>
 </div></section>
 <section class="section-block frame" id="projects" aria-labelledby="map-title">
-  <div class="heading-row"><div><p class="kicker">Research portfolio</p><h2 id="map-title">Project map</h2></div>
-  <p class="aside-copy">Choose a topic or collaborator. Open a thumbnail for the original work and its connections.</p></div>
+  <div class="heading-row"><div><p class="kicker">Research portfolio</p><h2 id="map-title">Projects</h2></div>
+  <p class="aside-copy">Explore by topic or follow the timeline. Each thumbnail opens the original work and its connections.</p></div>
   <div id="project-map"></div>
   <noscript><p>Browse my <a href="https://jtzach.github.io/">research profile</a> or open the featured BMW projects below.</p></noscript>
 </section>
-<section class="feature-band" id="mapf" aria-labelledby="mapf-title"><div class="frame feature-layout">
+<section class="feature-band" id="mapf" aria-label="Featured architecture case studies">
+  <nav class="frame case-links" aria-label="Featured case studies"><a href="#mapf" id="choose-mapf" aria-current="true">BMW · Robot planning</a><a href="#arcadi" id="choose-arcadi">ARCADI · Agent security</a></nav>
+<div class="frame feature-layout" id="bmw-case">
   <div class="feature-copy"><p class="kicker">BMW · Multi-agent path finding</p><h2 id="mapf-title">Who moves first?</h2>
-  <p>In Siyuan Xiao’s project, which I supervised, a language model proposes the robots’ planning order. A classical planner builds the routes, and a separate check flags collisions.</p>
+  <p>My design used a language model to draft warehouse rules from BMW’s specifications. A person reviewed the rules before the route planner used them.</p>
+  <p>The published lab tests a second decision. The model suggests which robot to plan first, a classical algorithm builds routes, and an independent check flags conflicts.</p>
+  <details class="case-transfer"><summary>How I’d apply this to TITAN logistics</summary><p>I would ask site operators to identify vehicle conflicts, review the routing rules with them, and replay past movements in simulation. Any physical trial would need its own site safety assessment and independent safeguards.</p></details>
   <div class="feature-actions"><button type="button" class="solid-link feature-launch" id="mapf-inline" hidden>Run the MAPF Lab</button><a id="mapf-launch" class="quiet-link" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" target="_blank" rel="noopener">Open in a new tab</a><a id="mapf-source" class="quiet-link" href="https://github.com/jtzach/LLMs4MAPF" target="_blank" rel="noopener">Project source</a></div></div>
   <figure class="lab-figure"><a id="mapf-preview-link" href="https://jtzach.github.io/LLMs4MAPF/" target="_blank" rel="noopener" aria-label="Open the original BMW route-planning lab"><img id="mapf-preview" src="assets/warehouse.jpg" width="960" height="540" loading="lazy" alt="Warehouse routes in the BMW planning study"></a><figcaption>Original project interface</figcaption></figure>
+</div>
+<div class="frame feature-layout" id="arcadi" aria-labelledby="arcadi-title" hidden>
+  <div class="feature-copy"><p class="kicker">Huawei · DIMVA poster research</p><h2 id="arcadi-title">What may an agent share?</h2>
+    <p>Aifen Sui and I designed ARCADI to fix the agent’s plan before it reads external content, track where data came from, and check what each tool or reply may receive.</p>
+    <p>We compared five designs on eleven scenarios. We counted both policy violations and legitimate tasks that a safeguard blocked.</p>
+    <details class="case-transfer"><summary>How I’d apply this to a TITAN agent</summary><p>For a maintenance assistant, I would grant access to approved work orders, check which fields may be shared, and test that the planner can still complete the review.</p></details>
+    <div class="feature-actions"><a class="solid-link feature-launch" href="https://jtzach.github.io/assets/documents/dimva-2026-agent-security.pdf" target="_blank" rel="noopener">Read the poster paper</a><a class="quiet-link" href="https://github.com/jtzach/ARCADI#readme" target="_blank" rel="noopener">Benchmark repository</a></div>
+  </div>
+  <figure class="lab-figure case-portrait"><a href="assets/dimva.jpg" target="_blank" rel="noopener"><img src="assets/dimva.jpg" width="1152" height="1536" loading="lazy" alt="Ioannis discussing the ARCADI poster with a visitor at DIMVA"></a><figcaption>Presenting ARCADI at DIMVA · Chania, Greece</figcaption></figure>
 </div></section>
 <dialog id="mapf-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><strong id="dialog-title">BMW MAPF Lab</strong><a id="dialog-original" href="https://jtzach.github.io/LLMs4MAPF/#chapter-5" target="_blank" rel="noopener">Open original</a><button type="button" id="close-mapf" autofocus>Close</button></div><div id="mapf-frame"></div></dialog>
 <section class="section-block frame" id="videos" aria-labelledby="videos-title">
@@ -56,9 +69,16 @@
 <section class="section-block frame evidence-section" id="role" aria-labelledby="role-title"><div class="heading-row"><div><p class="kicker">TITAN · AI Architect</p><h2 id="role-title">Experience behind the role</h2></div><a class="quiet-link" href="https://careers-gcc-titanmaterials.icims.com/jobs/26586/ai-architect/job?mobile=true&amp;needsRedirect=false" target="_blank" rel="noopener">Job posting</a></div>
   <div class="evidence-grid">
     <article><a class="evidence-img" href="assets/bmw-visit.jpg"><img src="assets/bmw-visit.jpg" loading="lazy" width="800" height="451" alt="Ioannis during a visit to BMW Group"></a><h3>Industrial model evaluation</h3><p>Supervised two TUM–BMW projects on car retrofits and robot planning.</p><a class="quiet-link" href="#project-retrofit">Tabular-data study</a></article>
-    <article><a class="evidence-img" href="assets/dimva.jpg"><img src="assets/dimva.jpg" loading="lazy" width="400" height="533" alt="Ioannis presenting the ARCADI poster at DIMVA"></a><h3>Agent permissions</h3><p>My DIMVA research led to guardrails embedded in Huawei’s ecosystem.</p><a class="quiet-link" href="#huawei-reference">Huawei reference</a></article>
+    <article><a class="evidence-img" href="assets/huawei-talk.jpg"><img src="assets/huawei-talk.jpg" loading="lazy" width="800" height="450" alt="Ioannis giving a research talk at Huawei in Munich"></a><h3>Agent permissions</h3><p>My DIMVA research led to guardrails embedded in Huawei’s ecosystem.</p><a class="quiet-link" href="#arcadi">ARCADI case study</a></article>
     <article><a class="evidence-img" href="assets/sixt-team.jpg"><img src="assets/sixt-team.jpg" loading="lazy" width="800" height="409" alt="Participants and organizers on stage at SIXT Academy"></a><h3>Team leadership &amp; data</h3><p>Co-organized the SIXT Hackathon and designed its enterprise data challenge.</p><a class="quiet-link" href="#project-sixt">Original challenge</a></article>
   </div>
+  <div id="titan-fit" class="paper-line pilot-brief"><div><p class="kicker">My proposed TITAN pilot</p><h3>Explain a spare-parts recommendation</h3>
+    <p>TITAN already optimizes when to replenish each part. I would test a read-only assistant that shows a planner which stock movements and work orders support an existing recommendation. The planner would decide whether to act.</p>
+    <details class="pilot-sources"><summary>Company sources and pilot evaluation</summary>
+      <p>TITAN reports using real-time production optimizers and CemAI for predictive maintenance. Its Dynamic Logistics system serves U.S. ready-mix operations. <a href="https://www.titanmaterials.com/wp-content/uploads/2026/04/Integrated-Annual-Report-2025_EN.pdf#page=188" target="_blank" rel="noopener">2025 annual report, pp. 186–187</a> · <a href="https://www.titanmaterials.com/digitalization/" target="_blank" rel="noopener">Spare-parts inventory optimization</a></p>
+      <p>At World Cement’s Optimisation 2026, Antonis Kyrkos, TITAN’s Chief Digital &amp; Strategy Officer, addressed industrial AI, robotics and digital twins. <a href="https://www.worldcement.com/webinars/optimisation-2026-titan-group/ai-powered-digital-transformation-in-cement-delivering-measurable-roi-titan-group-at-optimisation-2026/" target="_blank" rel="noopener">Keynote overview and replay · 29 October 2026</a></p>
+      <p>I would ask plant planners to label historical cases, hold some back for evaluation, and compare the assistant with their current review process on source accuracy, permission errors and time per review.</p>
+    </details></div></div>
   <div id="legacy-role" hidden></div>
   <details id="huawei-reference" class="record-fold reference-fold"><summary>Huawei’s employment reference <span>31 August 2026</span></summary>
     <figure><blockquote>“We value him as an excellent employee whom we would happily recommend at any time.”</blockquote><figcaption>Hu Zheng, Lab Director, and Anjana Anil Tharakan, HR Business Partner<br>Huawei Technologies Duesseldorf GmbH, Heisenberg Research Center</figcaption></figure></details>
