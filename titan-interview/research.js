@@ -33,12 +33,8 @@ window.INTERVIEW_RESEARCH = {
       "date": "13 Nov 2026",
       "place": "Pullach, Germany",
       "detail": "I co-organized the event and set TUM’s enterprise data challenge. Teams built workflows for questions that involved 25 related tables and business rules in each round.",
-      "url": "https://github.com/sixt-hackathon-2026/sixt-hackathon-2026/tree/main/Project_5",
+      "url": "https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/blob/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/README.md",
       "sourceLabel": "SIXT challenge brief",
-      "post": {
-        "url": "https://br.linkedin.com/in/barbara-de-s%C3%A1-carrer-39224149",
-        "title": "Prerana Naik’s account on LinkedIn"
-      },
       "photo": "sixt-team.jpg",
       "photoAlt": "Hackathon participants at SIXT Academy in Pullach",
       "role": "r03"
@@ -812,10 +808,10 @@ window.INTERVIEW_RESEARCH = {
       "title": "SIXT–TUM Enterprise Data Agent Challenge",
       "detail": "The TUM challenge I set for the SIXT hackathon asks teams to compute business answers from linked records and explicit rules.",
       "category": "Project repositories",
-      "url": "https://github.com/sixt-hackathon-2026/sixt-hackathon-2026/tree/main/Project_5",
+      "url": "https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/blob/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/README.md",
       "meta": "2026 · Hackathon challenge for enterprise data analysis",
       "links": [],
-      "demo": "https://github.com/sixt-hackathon-2026/sixt-hackathon-2026/tree/main/Project_5/examples"
+      "demo": "https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/tree/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/examples"
     },
     {
       "title": "MATSim vs GPT-Pro: Toward LLM-Enhanced Transport Simulation and Surrogate Estimation",
@@ -968,7 +964,7 @@ window.INTERVIEW_RESEARCH = {
     },
     {
       "title": "SIXT worked examples",
-      "url": "https://github.com/sixt-hackathon-2026/sixt-hackathon-2026/tree/main/Project_5/examples",
+      "url": "https://github.com/preranaprakashnaik-alt/sixt-hackathon-2026/tree/095e8413f44ea26e87bf25fc99844cb98485dabb/Project_5/examples",
       "detail": "Check the worked revenue, order-count and replenishment examples with the published teaching data."
     }
   ],
